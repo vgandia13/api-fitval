@@ -1,3 +1,4 @@
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import {
   Body,
   Controller,
@@ -16,6 +17,7 @@ import { CreateClassDto } from './dto/create-class.dto';
 import { ListClassesQueryDto } from './dto/list-classes-query.dto';
 import { ClassesService } from './classes.service';
 
+@ApiTags('classes') // agrupa estas rutas en Swagger
 @Controller('classes') // rutas /api/classes
 export class ClassesController {
   constructor(private readonly classesService: ClassesService) {}
@@ -38,12 +40,14 @@ export class ClassesController {
 
   @Post() // POST /api/classes → 201
   @UseGuards(AuthGuard, StaffGuard) // 1.º ¿quién eres?  2.º ¿eres personal?
+  @ApiBearerAuth() // en Swagger: esta ruta necesita token (sale un candado)
   create(@Body() dto: CreateClassDto) {
     return this.classesService.create(dto);
   }
 
   @Delete(':id') // DELETE /api/classes/8 → 200, 404 o 409
   @UseGuards(AuthGuard, StaffGuard)
+  @ApiBearerAuth() // en Swagger: esta ruta necesita token (sale un candado)
   remove(@Param('id', ParseIntPipe) id: number) {
     return this.classesService.remove(id);
   }

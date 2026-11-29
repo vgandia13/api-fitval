@@ -1,3 +1,4 @@
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import {
   Body,
   Controller,
@@ -14,6 +15,7 @@ import { LoginDto } from './dto/login.dto';
 import { RegisterDto } from './dto/register.dto';
 import type { AuthRequest } from './jwt-payload'; // "type": es solo un tipo
 
+@ApiTags('auth') // agrupa estas rutas en Swagger
 @Controller('auth') // rutas /api/auth/...
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
@@ -32,6 +34,7 @@ export class AuthController {
 
   @Get('me') // GET /api/auth/me
   @UseGuards(AuthGuard) // antes de entrar, pasa por el portero
+  @ApiBearerAuth() // en Swagger: esta ruta necesita token (sale un candado)
   me(@Req() request: AuthRequest) {
     return this.authService.me(request.userId); // el id que dejó el AuthGuard
   }

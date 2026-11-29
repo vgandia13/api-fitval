@@ -7,6 +7,7 @@ import {
   Req,
   UseGuards,
 } from '@nestjs/common';
+import { Throttle } from '@nestjs/throttler';
 import { AuthGuard } from './auth.guard';
 import { AuthService } from './auth.service';
 import { LoginDto } from './dto/login.dto';
@@ -23,6 +24,7 @@ export class AuthController {
   }
 
   @Post('login') // POST /api/auth/login
+  @Throttle({ default: { limit: 5, ttl: 60_000 } }) // login: solo 5 por minuto
   @HttpCode(200) // un login no crea nada: 200 en vez de 201
   login(@Body() dto: LoginDto) {
     return this.authService.login(dto);

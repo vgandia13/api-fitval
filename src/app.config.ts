@@ -3,10 +3,14 @@ import {
   ValidationPipe,
   VersioningType,
 } from '@nestjs/common';
+import helmet from 'helmet';
+import { AllExceptionsFilter } from './common/all-exceptions.filter';
 
 // La configuración de la app, en un solo sitio.
 // La usan main.ts y los tests, para que todos funcionen igual.
 export function configureApp(app: INestApplication) {
+  app.use(helmet()); // cabeceras de seguridad en todas las respuestas
+
   // Todas las rutas empiezan por /api
   app.setGlobalPrefix('api');
 
@@ -24,4 +28,7 @@ export function configureApp(app: INestApplication) {
       transform: true, // aplica las transformaciones del DTO (como el trim)
     }),
   );
+
+  // Todos los errores con la misma forma
+  app.useGlobalFilters(new AllExceptionsFilter());
 }

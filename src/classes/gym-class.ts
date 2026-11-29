@@ -26,6 +26,6 @@ export function toGymClass(row: GymClassRow): GymClass {
     room: row.room,
     startsAt: row.starts_at,
     spots: row.spots,
-    trainerName: row.trainer_name,
+    trainerName: 'Nadie',
   };
 }

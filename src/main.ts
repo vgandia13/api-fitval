@@ -15,6 +15,9 @@ async function bootstrap() {
   app.set('trust proxy', 1);
 
   configureApp(app); // prefijo /api y validación
+
+  // Archivos tal cual: las fotos en /uploads/... (después de helmet, para que lleve sus cabeceras)
+  app.useStaticAssets('uploads', { prefix: '/uploads' });
   await app.listen(process.env.PORT ?? 3000);
 }
 void bootstrap();

@@ -9,7 +9,12 @@ import { AllExceptionsFilter } from './common/all-exceptions.filter';
 // La configuración de la app, en un solo sitio.
 // La usan main.ts y los tests, para que todos funcionen igual.
 export function configureApp(app: INestApplication) {
-  app.use(helmet()); // cabeceras de seguridad en todas las respuestas
+  app.use(
+    helmet({
+      // Deja que el frontend (otro origen) muestre las fotos de /uploads
+      crossOriginResourcePolicy: { policy: 'cross-origin' },
+    }),
+  ); // cabeceras de seguridad en todas las respuestas
 
   // Todas las rutas empiezan por /api
   app.setGlobalPrefix('api');

@@ -86,4 +86,21 @@ describe('ClassesService', () => {
       [1],
     );
   });
+
+  it('findPage con limit 3 y 7 clases en total devuelve totalPages 3', async () => {
+    fakePool.query
+      .mockResolvedValueOnce({ rows: [spinningRow] }) // las clases de la página
+      .mockResolvedValueOnce({ rows: [{ total: 7 }] }); // el COUNT: 7 en total
+
+    const page = await service.findPage({
+      page: 1,
+      limit: 3,
+      sort: 'startsAt',
+      order: 'asc',
+    });
+
+    expect(page.total).toBe(7);
+    expect(page.totalPages).toBe(3); // 7 / 3 = 2,33 → 3 páginas
+    expect(page.data).toHaveLength(1);
+  });
 });

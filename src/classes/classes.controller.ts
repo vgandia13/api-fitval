@@ -7,7 +7,10 @@ import {
   ParseIntPipe,
   Post,
   Query,
+  UseGuards,
 } from '@nestjs/common';
+import { AuthGuard } from '../auth/auth.guard';
+import { StaffGuard } from '../auth/staff.guard';
 import { CreateClassDto } from './dto/create-class.dto';
 import { ClassesService } from './classes.service';
 
@@ -26,11 +29,13 @@ export class ClassesController {
   }
 
   @Post() // POST /api/classes → 201
+  @UseGuards(AuthGuard, StaffGuard) // 1.º ¿quién eres?  2.º ¿eres personal?
   create(@Body() dto: CreateClassDto) {
     return this.classesService.create(dto);
   }
 
   @Delete(':id') // DELETE /api/classes/8 → 200, 404 o 409
+  @UseGuards(AuthGuard, StaffGuard)
   remove(@Param('id', ParseIntPipe) id: number) {
     return this.classesService.remove(id);
   }
